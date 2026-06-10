@@ -135,6 +135,40 @@ If choosing for **production**, I'd weigh:
   the model you can host; an API gives higher quality at the cost of network dependency,
   rate limits, and data leaving your machine.
 
+## Sample Chunks
+
+Five representative chunks produced by `chunk_document()`, each labeled with its source
+document. These are real output from the pipeline (300-char window, 50-char overlap).
+
+**1. `docs/monopoly.txt`**
+> Tax requires paying the Bank $100.
+>
+> FREE PARKING
+> Landing on Free Parking has no effect in the standard rules — it is simply a resting place. House rules vary widely on this space, but officially, no money is collected here.
+>
+> GO
+> Every time you pass or land on Go, collect $200 from the Bank.
+
+**2. `docs/pandemic.txt`**
+> Increase the infection rate by moving the marker one space to the right. (2) Infect: flip the bottom card of the infection draw pile and place 3 cubes of that color on that city. (3) Intensify: shuffle the infection discard pile (including the newly added card) and place it back on top of the infection deck.
+
+**3. `docs/uno.txt`**
+> COMPONENTS
+> 108 cards: 19 blue cards (0–9), 19 green cards (0–9), 19 red cards (0–9), 19 yellow cards (0–9), 8 Draw Two cards (2 per color), 8 Reverse cards (2 per color), 8 Skip cards (2 per color), 4 Wild cards, and 4 Wild Draw Four cards.
+
+**4. `docs/sorry.txt`**
+> SETUP
+> Each player chooses a color and places all four pawns of that color on the matching Start space. Shuffle the cards and place them face down in the center of the board. Decide who goes first; play proceeds to the left (clockwise).
+
+**5. `docs/catan.txt`** *(illustrates a known limitation — see below)*
+> OURCE PRODUCTION
+> At the start of your turn, roll both dice. Every settlement adjacent to a hex with the rolled number produces one resource card of that hex's type. Every city adjacent to that hex produces two resource cards. If the robber is on a hex, that hex produces no resources that turn.
+
+Chunks 1–4 are readable and self-contained. Chunk 5 starts mid-word ("OURCE" is the
+tail of "RESOURCE PRODUCTION") because the fixed-character window cut through a heading.
+This is the expected trade-off of character-based chunking and is the same mechanism
+behind the documented failure case in the evaluation report.
+
 ## Evaluation
 
 5 test questions with ground-truth answers were run through the full pipeline. 4/5 were
