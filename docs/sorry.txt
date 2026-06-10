@@ -1,0 +1,49 @@
+SORRY — OFFICIAL RULES SUMMARY
+
+OVERVIEW
+Sorry! is a board game for 2–4 players. Each player races their four pawns from their colored Start around the board to their Home. Movement is dictated by drawing cards rather than rolling dice. The first player to get all four pawns Home wins.
+
+COMPONENTS
+A square game board with a track around the edge, 16 pawns (4 each in red, blue, yellow, and green), and a deck of 45 cards. The board has four colored Start areas, four colored Home areas, four Safety Zones, and Slide zones marked with triangles.
+
+SETUP
+Each player chooses a color and places all four pawns of that color on the matching Start space. Shuffle the cards and place them face down in the center of the board. Decide who goes first; play proceeds to the left (clockwise).
+
+THE CARDS
+On your turn, draw the top card and follow its instructions, then place it in a discard pile. When the draw pile runs out, shuffle the discard pile to form a new draw pile. The deck contains numbered and special cards:
+
+1: Start a pawn out from Start, OR move a pawn forward 1 space.
+2: Start a pawn out from Start, OR move a pawn forward 2 spaces. Drawing a 2 lets you draw again and take another turn.
+3: Move a pawn forward 3 spaces.
+4: Move a pawn BACKWARD 4 spaces.
+5: Move a pawn forward 5 spaces.
+7: Move one pawn forward 7 spaces, OR split the 7 between two pawns (e.g., 3 and 4).
+8: Move a pawn forward 8 spaces.
+10: Move a pawn forward 10 spaces, OR move a pawn backward 1 space.
+11: Move a pawn forward 11 spaces, OR switch one of your pawns with an opponent's pawn. You are not required to switch; if you cannot or choose not to, move 11 forward instead.
+12: Move a pawn forward 12 spaces.
+Sorry!: Take one pawn from your Start, place it on any space occupied by an opponent's pawn, and send that opponent's pawn back to its own Start.
+
+GETTING OUT OF START
+A pawn can only leave Start when you draw a 1 or a 2. The pawn moves to the colored space just outside your Start. If you have no pawns out and cannot draw a 1 or 2, your turn is forfeited.
+
+MUST MOVE IF POSSIBLE
+If you can make a legal move with the card you drew, you must make it, even if the move is to your disadvantage. If no legal move is possible, your turn ends and you forfeit the card.
+
+BUMPING
+If your pawn lands on a space occupied by an opponent's pawn, the opponent's pawn is "bumped" back to its own Start. You cannot land on or bump a pawn that is in a Safety Zone. You also cannot land on your own pawn — if a move would end on your own pawn, that move is illegal.
+
+SLIDES
+The board has Slide zones marked by a triangle and a line of spaces ending in a triangle. If your pawn lands by exact count on the triangle at the START of a slide of a color other than your own, the pawn immediately slides to the end of the slide. Any pawn (yours or an opponent's) in the path of the slide is bumped back to its Start. If you land on the start of a slide that matches your own color, you do not slide.
+
+THE SAFETY ZONE
+Each player has a five-space Safety Zone of their own color leading to Home, just before the Home entrance. Only you can move your pawns into your own Safety Zone — opponents cannot enter it and cannot bump pawns inside it. Once a pawn is in the Safety Zone, it is protected. Pawns in the Safety Zone still move forward by exact count and can be moved backward out of the zone by a 4 or 10.
+
+THE 7 SPLIT RULE
+When you draw a 7, you may move one pawn 7 spaces forward or divide the 7 between exactly two of your pawns. For example, one pawn moves 4 and another moves 3. You cannot use part of a 7 to start a pawn out of Start; the split applies only to pawns already in play. The full count of 7 must be used.
+
+MOVING INTO HOME
+To get a pawn Home, it must move into the Home space by exact count. If your card count would move the pawn past Home, you cannot use it for that pawn and must move a different pawn (or forfeit the turn if no legal move exists). A pawn that reaches Home is safe and cannot be bumped or moved again.
+
+WINNING THE GAME
+The first player to move all four of their pawns from Start to Home wins the game.

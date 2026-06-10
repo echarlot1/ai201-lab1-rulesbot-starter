@@ -1,0 +1,43 @@
+SCRABBLE — OFFICIAL RULES SUMMARY
+
+OVERVIEW
+Scrabble is a word game for 2–4 players. Players form interlocking words on a 15x15 grid using lettered tiles, scoring points based on the letters used and the premium squares they cover. The player with the highest total score when the game ends wins.
+
+COMPONENTS
+100 letter tiles (98 lettered tiles plus 2 blank tiles), a 15x15 game board with premium squares, 4 tile racks, and a tile bag. Each letter has a printed point value, and the distribution gives common letters (E, A, I) many tiles and rare letters (Q, Z) only one each.
+
+LETTER VALUES
+0 points: blank tiles. 1 point: E, A, I, O, N, R, T, L, S, U. 2 points: D, G. 3 points: B, C, M, P. 4 points: F, H, V, W, Y. 5 points: K. 8 points: J, X. 10 points: Q, Z.
+
+SETUP
+Place the board between players. All tiles go into the bag and are mixed. Each player draws one tile; the player with the letter closest to "A" goes first (a blank beats an A). Return the tiles to the bag, then each player draws 7 tiles and places them on their rack, hidden from opponents.
+
+THE FIRST WORD
+The first player combines two or more of their tiles to form a word and places it on the board reading either left-to-right or top-to-bottom. The first word must cover the center star square (which also counts as a double-word score). Diagonal words are never allowed.
+
+PLACING WORDS ON LATER TURNS
+On each turn after the first, every new word must connect to letters already on the board. New tiles placed in one turn must all lie in a single row or a single column and form one continuous word. All new words formed as a result of the play — including any words created in the perpendicular direction — must be valid dictionary words.
+
+PREMIUM SQUARES
+Double Letter Score (light blue): doubles the value of the tile placed on it. Triple Letter Score (dark blue): triples the value of the tile placed on it. Double Word Score (pink): doubles the value of the entire word. Triple Word Score (red): triples the value of the entire word. Letter premiums are applied before word premiums. A premium square only scores on the turn a tile is first placed on it; it has no effect on later turns.
+
+SCORING A TURN
+Sum the value of each tile in the new word, applying any letter premiums, then apply any word premiums. If a play forms more than one word (the main word plus crossing words), score each word separately and add them together. A blank tile scores 0 points but can represent any letter; once placed, it stays as that letter for the rest of the game.
+
+THE 50-POINT BONUS (BINGO)
+If a player uses all 7 of their tiles in a single turn, they score a bonus of 50 points in addition to the word's normal score. This bonus is added after all premium squares are counted.
+
+DRAWING AND EXCHANGING TILES
+After scoring, the player draws new tiles to return their rack to 7, as long as tiles remain in the bag. Instead of playing a word, a player may use their turn to exchange any number of tiles: place the unwanted tiles back in the bag, draw replacements, and mix the bag. A player may only exchange when at least 7 tiles remain in the bag. Exchanging forfeits scoring for that turn.
+
+CHALLENGING A WORD
+A player may challenge any word an opponent has just played before the next player begins their turn. The challenged words are looked up in the agreed dictionary. If any challenged word is invalid, the player removes those tiles and scores nothing for that turn. If all challenged words are valid, the challenger loses their next turn (this penalty varies by house rule).
+
+PASSING
+A player may pass their turn rather than play or exchange. If all players pass twice in a row (six consecutive scoreless turns in a 2-player game), the game ends.
+
+ENDING THE GAME
+The game ends when all tiles have been drawn from the bag and one player uses the last of their tiles, or when no more plays are possible. When a player plays their final tile and the bag is empty, the game is over.
+
+FINAL SCORING
+When the game ends, each player subtracts the total value of the tiles remaining on their rack from their own score. If one player used all their tiles (went "out"), that player adds the sum of all opponents' remaining tile values to their score instead. The player with the highest final score wins. In a tie, the player with the highest score before final adjustments wins.

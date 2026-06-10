@@ -121,6 +121,8 @@ with gr.Blocks(
                         <li>🏦 Monopoly</li>
                         <li>🦠 Pandemic</li>
                         <li>🌍 Risk</li>
+                        <li>🔤 Scrabble</li>
+                        <li>😅 Sorry!</li>
                         <li>🚂 Ticket to Ride</li>
                         <li>🃏 Uno</li>
                     </ul>

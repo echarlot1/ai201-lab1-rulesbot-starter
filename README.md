@@ -2,9 +2,9 @@
 
 > A board game rules assistant — because "just read the rulebook" isn't always helpful at 11pm on game night.
 
-RulesBot answers natural language questions about board game rules using a RAG (Retrieval-Augmented Generation) pipeline. Ask it anything: it retrieves relevant rule passages and generates an answer grounded in the actual text.
+RulesBot answers natural language questions about board game rules using a RAG (Retrieval-Augmented Generation) pipeline. Ask it anything: it retrieves relevant rule passages and generates an answer grounded in the actual text, **with a citation to the source game** so you can verify it.
 
-**This is a starter repo.** The UI and infrastructure are built. The retrieval and generation pipeline is yours to implement.
+A full write-up of design decisions lives in [planning.md](planning.md), with deeper notes in [domain-knowledge.md](domain-knowledge.md) and [technical.md](technical.md). The evaluation report (5 test questions + a documented failure case) is in [evaluation.md](evaluation.md).
 
 ---
 
@@ -52,18 +52,20 @@ RulesBot will start and open in your browser. Before you implement the retrieval
 
 ```
 ai201-lab1-rulesbot-starter/
-├── app.py              # Gradio UI and startup logic — fully built
-├── config.py           # Settings (models, paths, retrieval params) — fully built
-├── ingest.py           # Document loading + chunking — TODO: chunk_document()
-├── retriever.py        # Vector store + semantic search — TODO: embed_and_store(), retrieve()
-├── generator.py        # LLM response generation — TODO: generate_response()
-├── docs/               # Board game rule documents (pre-loaded)
+├── app.py              # Gradio UI and startup logic
+├── config.py           # Settings (models, paths, retrieval params)
+├── ingest.py           # Document loading + chunking
+├── retriever.py        # Vector store + semantic search (embed_and_store, retrieve)
+├── generator.py        # LLM grounded response generation (generate_response)
+├── docs/               # Board game rule documents (10)
 │   ├── catan.txt
 │   ├── clue.txt
 │   ├── codenames.txt
 │   ├── monopoly.txt
 │   ├── pandemic.txt
 │   ├── risk.txt
+│   ├── scrabble.txt
+│   ├── sorry.txt
 │   ├── ticket_to_ride.txt
 │   └── uno.txt
 ├── specs/              # Design documents — start here before writing any code
@@ -92,7 +94,56 @@ python app.py
 
 ---
 
-## Rule Books Included
+## How It Works
+
+A five-stage RAG pipeline (diagram and rationale in [planning.md](planning.md)):
+
+1. **Document Ingestion** — `load_documents()` in [ingest.py](ingest.py) reads every
+   `.txt` rulebook from `docs/`, deriving the game name from the filename
+   (`ticket_to_ride.txt` → `"Ticket To Ride"`) and storing it as metadata so every
+   answer can cite its source. The rulebooks are already plain text, so cleaning is
+   minimal — `chunk_document()` strips whitespace and discards fragments shorter than
+   50 characters during chunking.
+2. **Chunking** — a 300-character sliding window with 50-character overlap. Rulebooks
+   are semantically dense (a rule is usually 1–3 sentences), so small chunks keep
+   retrieval targeted. See [planning.md](planning.md) for the trade-offs.
+3. **Embedding + Vector Store** — chunks are embedded with `all-MiniLM-L6-v2` and
+   stored in a persistent ChromaDB collection using cosine distance.
+4. **Retrieval** — the query is embedded into the same space; the top-3 nearest
+   chunks come back ranked by distance (`retrieve()` in [retriever.py](retriever.py)).
+5. **Generation** — retrieved chunks are formatted with `[Source: <Game>]` labels and
+   passed to Groq's `llama-3.3-70b-versatile` under a grounding prompt that prohibits
+   answering from outside the provided text (`generate_response()` in
+   [generator.py](generator.py)).
+
+### Embedding model & production trade-offs
+
+This project uses **`all-MiniLM-L6-v2`** (sentence-transformers, 384-dimensional,
+runs locally). It needs no API key, has no rate limits or per-call cost, and adds no
+network latency — ideal for a free local lab. The trade-off is accuracy: it's a small
+model that's weaker on nuanced or long-form text than larger hosted models.
+
+If choosing for **production**, I'd weigh:
+- **Cost:** local models are free to run but cost compute/memory at scale; hosted
+  embedding APIs (e.g. OpenAI `text-embedding-3-large`, Cohere) charge per token but
+  remove infra burden.
+- **Accuracy vs. context length:** larger models embed longer passages more faithfully,
+  which would let me use bigger chunks without losing retrieval precision.
+- **Multilingual support:** MiniLM is English-centric; a multilingual model would be
+  needed for non-English rulebooks.
+- **Local vs. API:** local keeps data private and latency near zero but caps quality at
+  the model you can host; an API gives higher quality at the cost of network dependency,
+  rate limits, and data leaving your machine.
+
+## Evaluation
+
+5 test questions with ground-truth answers were run through the full pipeline. 4/5 were
+accurate; 1 is a documented retrieval failure (the **Sorry!** card effect was split out
+of the retrieved chunks by the 300-char window). Full report — including which chunks
+were retrieved per question and a grounding control on an out-of-corpus question — is in
+[evaluation.md](evaluation.md).
+
+## Rule Books Included (10)
 
 | Game | File |
 |------|------|
@@ -102,5 +153,7 @@ python app.py
 | Monopoly | `docs/monopoly.txt` |
 | Pandemic | `docs/pandemic.txt` |
 | Risk | `docs/risk.txt` |
+| Scrabble | `docs/scrabble.txt` |
+| Sorry! | `docs/sorry.txt` |
 | Ticket to Ride | `docs/ticket_to_ride.txt` |
 | Uno | `docs/uno.txt` |
