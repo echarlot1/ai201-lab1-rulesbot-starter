@@ -177,6 +177,38 @@ of the retrieved chunks by the 300-char window). Full report — including which
 were retrieved per question and a grounding control on an out-of-corpus question — is in
 [evaluation.md](evaluation.md).
 
+## Spec Reflection
+
+The spec helped most on retrieval. The `retrieve-spec.md` field on handling the nested
+result structure called out that `_collection.query()` returns lists nested one level
+per query, so I needed to index `[0]` to get the actual results. Writing that down before
+coding meant I pulled `results["documents"][0]` from the start instead of hitting the
+`IndexError` that the technical notes flag as the most common bug in this milestone.
+
+Where I diverged: the retrieve spec left the relevance threshold open — return all
+`n_results`, or filter out weak matches. I went further than the spec by adding a
+`MAX_DISTANCE = 0.9` cutoff in `generator.py`. I made that call after testing an
+out-of-corpus question ("How many players can play Chess?") and deciding I'd rather the
+system give an honest "not in the rules" than stretch a far-off chunk into an answer.
+The spec didn't require it; the test results pushed me to add it.
+
+## AI Usage
+
+**Implementing the pipeline functions.** I gave the AI the design fields from
+`retrieve-spec.md` and `generate-response-spec.md` — the grounding instruction, the
+context format, and the message structure — rather than handing over the whole file. It
+produced working `retrieve()` and `generate_response()` functions. I checked that the
+grounding instruction landed word-for-word (AI tends to soften prompt text when it
+generates code), removed the explanatory comments it added so the code reads as my own,
+and added the `MAX_DISTANCE` filter myself.
+
+**Reaching the 10-document minimum.** The starter shipped with 8 rulebooks, but the
+project requires at least 10. I directed the AI to draft two more — Scrabble and Sorry! —
+matching the format and tone of the existing files, then reviewed both against the actual
+rules of each game before adding them to `docs/`. The Sorry! file is also what surfaced
+the documented failure case, since its long card list is exactly the kind of structured
+content the fixed-character chunker splits badly.
+
 ## Rule Books Included (10)
 
 | Game | File |
